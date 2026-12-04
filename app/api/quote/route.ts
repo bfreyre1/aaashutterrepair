@@ -53,7 +53,10 @@ export async function POST(request: Request) {
         jobId: lead.jobId,
       }),
     );
-    await logQuoteClick(request, values.phone, attribution, firstSeen, body);
+    await logQuoteClick(request, values.phone, attribution, firstSeen, body, {
+      jobNumber: lead.jobNumber,
+      jobId: lead.jobId,
+    });
     return Response.json({
       ok: true,
       customerId: lead.customerId,
@@ -100,6 +103,7 @@ async function logQuoteClick(
   attribution: AttributionFields,
   firstSeen: string,
   body: unknown,
+  kickserv: { jobNumber: string | null; jobId: string },
 ): Promise<void> {
   try {
     const now = new Date();
@@ -119,6 +123,7 @@ async function logQuoteClick(
         now,
         userAgent: request.headers.get("user-agent") ?? "",
         ipCountry: ipCountry(request),
+        kickserv,
       },
     );
     if (!built.ok) {

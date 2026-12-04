@@ -47,6 +47,10 @@ export type ClickLogRecord = Attribution & {
   lead_phone: string;
   received_ts: string;
   ip_country: string;
+  /** Kickserv job number (what staff see as "KS 315"). Set by /api/quote for form rows only. */
+  kickserv_job: string;
+  /** Kickserv internal job id from the create response. Form rows only. */
+  kickserv_job_id: string;
 };
 
 export const CSV_COLUMNS = [
@@ -65,6 +69,9 @@ export const CSV_COLUMNS = [
   "utm_campaign",
   "utm_term",
   "landing_page",
+  "first_seen_ts",
+  "kickserv_job",
+  "kickserv_job_id",
 ] as const;
 
 export const MAX_CLICK_BODY_BYTES = 2048;
@@ -355,7 +362,19 @@ type ServerClickContext = {
   now: Date;
   userAgent: string;
   ipCountry: string;
+  /**
+   * Kickserv ids, set only by /api/quote after Kickserv accepts the form.
+   * Never read from the request body, so the public click-log endpoint cannot
+   * fake a form lead with a job number.
+   */
+  kickserv?: { jobNumber?: string | null; jobId?: string | null };
 };
+
+function cleanDigits(value: unknown): string {
+  return typeof value === "string" && /^\d{1,12}$/.test(value.trim())
+    ? value.trim()
+    : "";
+}
 
 export function buildClickRecord(
   body: unknown,
@@ -412,6 +431,10 @@ export function buildClickRecord(
       lead_phone: action === "form" ? normalizeLeadPhone(record.lead_phone) : "",
       received_ts: server.now.toISOString(),
       ip_country: country,
+      kickserv_job:
+        action === "form" ? cleanDigits(server.kickserv?.jobNumber) : "",
+      kickserv_job_id:
+        action === "form" ? cleanDigits(server.kickserv?.jobId) : "",
     },
   };
 }
