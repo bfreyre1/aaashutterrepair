@@ -73,6 +73,14 @@ Do not invent other conversion labels. Phone and text must send to **AW-16874362
 
 The quote form `POST`s to `/api/quote`. The route find-or-creates a Kickserv customer (website source `641638`) on account `c56cad`, then creates a SERVICE ESTIMATE job (`job_type_id` `745511`, `estimate=true`). After Kickserv succeeds, the route fire-and-forgets a POST to the soft-intake webhook (`SOFT_INTAKE_WEBHOOK_URL`) so Quo can SMS for missing fields (address, window). Soft-intake failures are logged only — the customer still sees success. Ads conversion events fire only after Kickserv succeeds. If Kickserv fails, the form shows an error (with optional mailto backup) and does **not** claim success. Copy on the page says follow-up is by **text** to schedule. The quote form does **not** collect a street address.
 
+## Form leads, click log and Kickserv attribution
+
+- `/api/quote` writes a `form` row to the click log after Kickserv accepts the form. It now also carries `kickserv_job` (the job number staff see, for example 315) and `kickserv_job_id` (Kickserv internal id). These two fields are set only on the server. The public `/api/click-log` POST cannot set them.
+- The click-log CSV export has three extra columns at the end: `first_seen_ts`, `kickserv_job`, `kickserv_job_id`. Existing columns and order are unchanged.
+- The job number comes from the job create response. If Kickserv does not return it there, the route reads the job once. If that also fails, `kickserv_job` is blank and the internal id is used.
+- When the form matches an existing Kickserv customer, the Attribution block is appended to that customer's notes (append only, skipped if every line is already there, best effort, never fails the form). New customers and every job still get the block as before.
+- A box-side script turns form rows with a click id into an Ads offline import file with no personal data. See `runtime/v2/form_lead_export.py` on the box (not in this repo).
+
 ## Analytics and ownership
 
 `components/Analytics.tsx` loads Google Ads **`AW-11547263826`**, configs quote-form conversion account **`AW-16874362178`**, and GA4 **`G-Z405VVNDE8`** (property `AAA Shutter Repair`, stream on `https://www.aaashutterrepair.com`). Override with `NEXT_PUBLIC_AW_ID` / `NEXT_PUBLIC_AW_LEAD_ID` / `NEXT_PUBLIC_GA_MEASUREMENT_ID` if those IDs change.

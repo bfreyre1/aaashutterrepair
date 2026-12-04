@@ -26,6 +26,8 @@ type KickservConfig = {
 export type QuoteLeadResult = {
   customerId: string;
   jobId: string;
+  /** Kickserv job number (the "KS 315" staff see). Null if Kickserv did not return one. */
+  jobNumber: string | null;
   createdCustomer: boolean;
 };
 
@@ -54,6 +56,16 @@ function xmlEscape(value: string): string {
 
 function xmlTag(name: string, value: string): string {
   return `<${name}>${xmlEscape(value)}</${name}>`;
+}
+
+function xmlUnescape(value: string): string {
+  return value
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&apos;", "'")
+    .replaceAll("&#39;", "'")
+    .replaceAll("&amp;", "&");
 }
 
 function firstTag(xml: string, names: string[]): string | null {
@@ -102,7 +114,7 @@ function extractErrors(xml: string): string[] {
 
 async function kickservRequest(
   config: KickservConfig,
-  method: "GET" | "POST",
+  method: "GET" | "POST" | "PUT",
   path: string,
   body?: string,
 ): Promise<{ status: number; xml: string }> {
@@ -312,7 +324,7 @@ async function createEstimateJob(
   values: QuoteFormValues,
   customerId: string,
   attribution: AttributionFields,
-): Promise<string> {
+): Promise<{ id: string; number: string | null }> {
   const body = jobXml(values, customerId, attribution);
   const nested = await kickservRequest(
     config,
@@ -342,7 +354,103 @@ async function createEstimateJob(
       502,
     );
   }
-  return id;
+  return { id, number: await resolveJobNumber(config, id, xml) };
+}
+
+/**
+ * The job number staff and Ads imports use ("KS 315") is not the internal id.
+ * Read it from the create response; if it is not there, ask Kickserv once.
+ * Never throws: the lead is already created, so a missing number only means
+ * the import row falls back to the internal id.
+ */
+async function resolveJobNumber(
+  config: KickservConfig,
+  jobId: string,
+  createXml: string,
+): Promise<string | null> {
+  const fromCreate = jobNumberFromXml(createXml);
+  if (fromCreate) {
+    return fromCreate;
+  }
+  try {
+    const { status, xml } = await kickservRequest(
+      config,
+      "GET",
+      `/jobs/${jobId}.xml`,
+    );
+    if (status.toString().startsWith("2")) {
+      const fromRead = jobNumberFromXml(xml);
+      if (fromRead) {
+        return fromRead;
+      }
+    }
+  } catch {
+    // Fall through.
+  }
+  console.error("Kickserv job number not found for new job", jobId);
+  return null;
+}
+
+function jobNumberFromXml(xml: string): string | null {
+  const jobMatch = xml.match(/<job(?:\s[^>]*)?>([\s\S]*?)<\/job>/i);
+  const scope = jobMatch?.[1] ?? xml;
+  const value = firstTag(scope, ["number", "job_number"]);
+  return value && /^\d{1,12}$/.test(value) ? value : null;
+}
+
+/**
+ * An existing customer keeps their old notes, so append the attribution block
+ * to them. Append only, and skip when every line is already there. Best effort:
+ * any failure is logged and the form still succeeds.
+ */
+async function appendAttributionToCustomer(
+  config: KickservConfig,
+  customerId: string,
+  attribution: AttributionFields,
+): Promise<void> {
+  const lines = attributionNoteLines(attribution);
+  if (lines.length === 0) {
+    return;
+  }
+  try {
+    const read = await kickservRequest(
+      config,
+      "GET",
+      `/customers/${customerId}.xml`,
+    );
+    if (!read.status.toString().startsWith("2")) {
+      console.error("Kickserv customer notes read failed:", read.status);
+      return;
+    }
+    const customerMatch = read.xml.match(
+      /<customer(?:\s[^>]*)?>([\s\S]*?)<\/customer>/i,
+    );
+    const scope = customerMatch?.[1] ?? read.xml;
+    if (!/<notes[\s>\/]/i.test(scope)) {
+      // No notes element in the response: do not guess and risk a clobber.
+      console.error("Kickserv customer read had no notes element");
+      return;
+    }
+    const existing = xmlUnescape(firstTag(scope, ["notes"]) ?? "");
+    const present = new Set(existing.split(/\r?\n/).map((line) => line.trim()));
+    if (lines.every((line) => present.has(line))) {
+      return;
+    }
+    const stamp = new Date().toISOString().slice(0, 10);
+    const block = `Attribution (website form ${stamp})\n${lines.join("\n")}`;
+    const next = existing.trim() ? `${existing.trimEnd()}\n\n${block}` : block;
+    const write = await kickservRequest(
+      config,
+      "PUT",
+      `/customers/${customerId}.xml`,
+      `<?xml version="1.0" encoding="UTF-8"?><customer>${xmlTag("notes", next)}</customer>`,
+    );
+    if (!write.status.toString().startsWith("2")) {
+      console.error("Kickserv customer notes update failed:", write.status);
+    }
+  } catch {
+    console.error("Kickserv customer notes update errored");
+  }
 }
 
 export async function createQuoteLead(
@@ -358,11 +466,15 @@ export async function createQuoteLead(
   const existingId = await findCustomerId(config, values, phone);
   const customerId =
     existingId ?? (await createCustomer(config, values, phone, attribution));
-  const jobId = await createEstimateJob(config, values, customerId, attribution);
+  const job = await createEstimateJob(config, values, customerId, attribution);
+  if (existingId) {
+    await appendAttributionToCustomer(config, customerId, attribution);
+  }
 
   return {
     customerId,
-    jobId,
+    jobId: job.id,
+    jobNumber: job.number,
     createdCustomer: !existingId,
   };
 }
