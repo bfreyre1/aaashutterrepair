@@ -432,7 +432,7 @@ export const cities: CityContent[] = [
     name: "Long Beach",
     title: "Shutter Repair in Long Beach | Shutters, Blinds & Shades",
     description:
-      "Plantation shutter, blind, and shade repair in Long Beach. On-site fixes for louvers, tilt rods, hinges, and cords in Belmont Shore, Naples, and Bixby Knolls. Call 818-392-8584.",
+      "Plantation shutter, blind, and shade repair in Long Beach. On-site fixes for louvers, tilt rods, hinges, and cords. Call 818-392-8584.",
     h1: "Shutter repair in Long Beach",
     lede:
       "Long Beach homes mix older bungalows, beach-side condos, and newer townhomes, and the window treatments in them wear out in different ways. We come to the house and repair shutters, blinds, and shades at the window instead of starting with a replacement.",
@@ -499,7 +499,7 @@ export const cities: CityContent[] = [
     name: "Venice",
     title: "Shutter Repair in Venice, CA | Shutters, Blinds & Shades",
     description:
-      "Plantation shutter, blind, and shade repair in Venice, Los Angeles. On-site fixes for coastal bungalows, canal homes, and lofts. Louvers, hinges, cords, and magnets. Call 818-392-8584.",
+      "Shutter, blind, and shade repair in Venice, Los Angeles. On-site fixes for louvers, hinges, cords, and magnets. Call 818-392-8584.",
     h1: "Shutter repair in Venice",
     lede:
       "Venice homes are a mix of 1920s cottages, canal-side houses, modern infill, and converted lofts, and the shutters, blinds, and shades in them take salt air and strong light. We repair them on site so you can keep what you already have.",
@@ -566,7 +566,7 @@ export const cities: CityContent[] = [
     name: "Culver City",
     title: "Shutter Repair in Culver City | Shutters, Blinds & Shades",
     description:
-      "On-site plantation shutter, blind, and shade repair in Culver City. Louvers, tilt rods, hinges, cords, and clutches for houses, townhomes, and lofts. Call 818-392-8584.",
+      "On-site shutter, blind, and shade repair in Culver City. Louvers, tilt rods, hinges, cords, and clutches. Call 818-392-8584.",
     h1: "Shutter repair in Culver City",
     lede:
       "Culver City has mid-century houses, 1920s bungalows, townhomes, and newer lofts near downtown. We come to the house and repair shutters, blinds, and shades at the window, so you can keep the ones you already have.",
