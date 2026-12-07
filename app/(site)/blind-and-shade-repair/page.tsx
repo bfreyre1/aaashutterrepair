@@ -12,7 +12,7 @@ import { PHONE_DISPLAY, SHARE_IMAGE, absoluteUrl } from "@/lib/site";
 
 const title = "Blind Repair Near Me | Van Nuys & Sherman Oaks";
 const description =
-  "Blind repair near me in Van Nuys, Sherman Oaks, and across LA. On-site shutter and blind repair for wands, tilters, cords, slats, rollers, and clutches. Call 818-392-8584.";
+  "Blind repair near me in Van Nuys, Sherman Oaks, and across LA. On-site shutter and blind repair: wands, tilters, cords, slats, rollers. Call 818-392-8584.";
 
 export const metadata: Metadata = {
   title,
