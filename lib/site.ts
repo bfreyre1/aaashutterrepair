@@ -335,6 +335,27 @@ export const CITY_LINKS: CityLink[] = [
       "Coastal magnets, condo shades, and Somfy motors on the Westside.",
   },
   {
+    href: "/shutter-repair-culver-city",
+    label: "Culver City",
+    group: "greater-los-angeles",
+    blurb:
+      "Mid-century houses, bungalows, and lofts, with louvers, tilt rods, and shades repaired on site.",
+  },
+  {
+    href: "/shutter-repair-venice",
+    label: "Venice",
+    group: "greater-los-angeles",
+    blurb:
+      "Coastal bungalows, canal homes, and lofts where salt air wears magnets and hinges.",
+  },
+  {
+    href: "/shutter-repair-long-beach",
+    label: "Long Beach",
+    group: "greater-los-angeles",
+    blurb:
+      "Bungalows, beach-side condos, and townhomes, with shutters, blinds, and shades repaired at the window.",
+  },
+  {
     href: "/shutter-repair-santa-clarita",
     label: "Santa Clarita",
     group: "greater-los-angeles",
