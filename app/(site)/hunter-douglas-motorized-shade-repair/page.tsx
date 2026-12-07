@@ -30,6 +30,11 @@ const independentDisclaimer = `${SITE_NAME} is an independent repair business, n
 const faq: FaqItem[] = [
   {
     question:
+      "Hunter Douglas motorized blinds not working? What to check first",
+    answer: `Start with the simple things. Check the batteries in the wand or remote and make sure the remote is set to the right shade or room. Look at the shade itself for something snagging the fabric or the bottom bar. If the app or a PowerView hub is part of your setup, confirm the hub has power and is on your Wi-Fi, then see whether the remote still works on its own. If the shade moves from one control and not another, the pairing is usually the issue, and re-pairing it is often a straightforward fix. If it does not move from any control, even with fresh batteries, the motor or its power is the likely cause. We find out which at the window. Do not force a shade that is stuck, because that can damage the fabric or the motor. Call or text ${PHONE_DISPLAY} and tell us what the shade does. We are an independent repair business, not a Hunter Douglas dealer.`,
+  },
+  {
+    question:
       "Do you repair Hunter Douglas PowerView shades, or only replace them?",
     answer: `${SITE_NAME} repairs Hunter Douglas PowerView motorized shades on site in Los Angeles and the San Fernando Valley. We are an independent repair business, not an authorized Hunter Douglas service center. Lost programming, a dead battery pack, a remote or motor that will not respond, or shades that no longer travel together are repair calls. We say when the fabric or the motor is actually finished.`,
   },
