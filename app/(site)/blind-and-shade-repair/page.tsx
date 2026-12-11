@@ -115,7 +115,7 @@ export default function BlindAndShadeRepairPage() {
         <TrustChips items={blindsChips} />
         <CtaButtons placement="blinds-hero" />
         <p className="hours-line">
-          After hours? Text anytime — we schedule daily 10am–7pm.
+          Live help daily 10am to 7pm. After hours, text us and we reply during open hours.
         </p>
       </header>
 

@@ -18,7 +18,7 @@ export const EMAIL = "info@aaashutterrepair.com";
 /** GBP hours: daily 10am–7pm. Do not claim 24/7. Text/messages after hours OK. */
 export const HOURS_DISPLAY = "Everyday 10:00 AM – 7:00 PM";
 export const HOURS_HERO =
-  "Live help daily 10am–7pm · Text anytime — we schedule back";
+  "Live help daily 10am to 7pm. After hours, text us and we reply during open hours.";
 export const HOURS_FOOTER = "Hours Everyday 10:00 AM – 7:00 PM";
 export const HOURS_FOOTER_AFTER = "After hours text/message OK.";
 export const HOURS_FAQ = {
