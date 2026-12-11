@@ -20,7 +20,7 @@ const typicalVisit: FaqItem = {
 
 const textPhotos: FaqItem = {
   question: "Can I text photos before you come out?",
-  answer: `Yes. Text a photo of the louver, tilt rod, hinge, magnet, or shade to ${PHONE_DISPLAY}. We look at it and text back to schedule. After-hours messages are fine — live help is daily 10am–7pm.`,
+  answer: `Yes. Text a photo of the louver, tilt rod, hinge, magnet, or shade to ${PHONE_DISPLAY}. We look at it and text back to schedule. After-hours messages are fine. Live help is daily 10am to 7pm.`,
 };
 
 const onSitePlantation: FaqItem = {
