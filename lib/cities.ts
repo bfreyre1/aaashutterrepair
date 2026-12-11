@@ -24,7 +24,10 @@ export type CityId =
   | "calabasas"
   | "canoga-park"
   | "chatsworth"
-  | "granada-hills";
+  | "granada-hills"
+  | "long-beach"
+  | "venice"
+  | "culver-city";
 
 export type CityContent = {
   id: CityId;
@@ -421,6 +424,207 @@ export const cities: CityContent[] = [
           "Yes. You do not need a whole-house project. Call 818-392-8584 or send the quote form and we will text to schedule.",
       },
     ],
+  },
+  {
+    id: "long-beach",
+    slug: "/shutter-repair-long-beach",
+    jobPhoto: "sliding-door-shutter-panel-removed.jpg",
+    name: "Long Beach",
+    title: "Shutter Repair in Long Beach | Shutters, Blinds & Shades",
+    description:
+      "Plantation shutter, blind, and shade repair in Long Beach. On-site fixes for louvers, tilt rods, hinges, and cords. Call 818-392-8584.",
+    h1: "Shutter repair in Long Beach",
+    lede:
+      "Long Beach homes mix older bungalows, beach-side condos, and newer townhomes, and the window treatments in them wear out in different ways. We come to the house and repair shutters, blinds, and shades at the window instead of starting with a replacement.",
+    neighborhoods: [
+      "Belmont Shore and Belmont Heights",
+      "Naples and the Peninsula",
+      "Bixby Knolls and California Heights",
+      "Rose Park and Park Estates",
+      "downtown Long Beach condos and lofts",
+    ],
+    housing:
+      "Long Beach has a lot of 1920s and 1930s bungalows and Spanish-style houses, especially in Belmont Heights, Rose Park, and Bixby Knolls, plus beach-side condos and townhomes near the water and downtown. Older houses often have openings that are not perfectly square, and a repair that works with the frame you have is usually a better fit than a new product ordered to a measurement.",
+    climate:
+      "Sea air near the coast is hard on metal parts. Magnets, hinges, and pins can corrode, and wood can swell and rub the frame in damp months. Rooms that face the afternoon sun dry shutters out, so louvers can loosen and tilt rods can pull away.",
+    issues: [
+      "Magnets and hinges worn by coastal air",
+      "Louvers that no longer tilt together because the tilt rod pulled loose",
+      "Panels that rub or sag in older, slightly out-of-square openings",
+      "Blinds with frayed lift cords or tilters that spin",
+      "Roller shades in condos that will not hold their height",
+    ],
+    sections: [
+      {
+        heading: "Shutter, blind, and shade repair for Long Beach homes",
+        body: "AAA Shutter Repair repairs plantation and other wood shutters, and the same crew repairs blinds and shades. In Long Beach the calls are a mix: a louver that dropped in a Belmont Heights bungalow, a magnet that will not catch in a Naples townhome, or a roller shade in a downtown condo that will not stay up. We repair at the window, so there is no need to take panels down or bring anything to a shop. If a part cannot be matched, we say so before any work starts.",
+      },
+      {
+        heading: "What to expect when you call from Long Beach",
+        body: `Long Beach is a longer drive from our Sherman Oaks base than the Valley neighborhoods, so give us your address and the job when you call or text and we will confirm a time that works. A photo of the broken part helps us plan the visit. Call or text ${PHONE_DISPLAY}, or send the free estimate form with Long Beach as the city. Our base is ${ADDRESS_DISPLAY}. The repair happens at your window, and we do not have a Long Beach storefront.`,
+      },
+      {
+        heading: "Older Long Beach houses and repair first",
+        body: "Many Long Beach interiors were remodeled over the years, and the shutters or blinds in them may be hard to match today. Repairing the failed piece keeps the room looking the way it did. We talk about replacement only when the wood or the product is truly finished, and we explain why before anyone orders anything.",
+      },
+      {
+        heading: "Nearby areas we also cover",
+        body: "Long Beach sits at the southern end of the Los Angeles County area we serve. The same crew covers Los Angeles, Santa Monica, Culver City, and Venice on the Westside, and the San Fernando Valley from Sherman Oaks outward. If you are between two cities, call or text and we will tell you whether we can come out.",
+      },
+    ],
+    faq: [
+      {
+        question: "Do you repair shutters in Long Beach?",
+        answer:
+          "Yes. Long Beach is in the Los Angeles County area we serve. We repair louvers, tilt rods, hinges, magnets, and panels on site, and we also repair blinds and shades.",
+      },
+      {
+        question: "Can you repair blinds and roller shades in a Long Beach condo?",
+        answer:
+          "Yes. Lift cords, tilters, slats, clutches, and roller shades that will not hold their height are regular repairs. Text a photo of the broken part and we will tell you what we see.",
+      },
+    ],
+    blindRepairLink: {
+      before:
+        "When the window has a blind or a shade instead of a shutter, see ",
+      anchor: "blind repair near you",
+      after:
+        ". Cords, tilters, slats, and clutches are repaired on site when the job allows.",
+    },
+  },
+  {
+    id: "venice",
+    slug: "/shutter-repair-venice",
+    jobPhoto: "roller-shade-over-shutters.jpg",
+    name: "Venice",
+    title: "Shutter Repair in Venice, CA | Shutters, Blinds & Shades",
+    description:
+      "Shutter, blind, and shade repair in Venice, Los Angeles. On-site fixes for louvers, hinges, cords, and magnets. Call 818-392-8584.",
+    h1: "Shutter repair in Venice",
+    lede:
+      "Venice homes are a mix of 1920s cottages, canal-side houses, modern infill, and converted lofts, and the shutters, blinds, and shades in them take salt air and strong light. We repair them on site so you can keep what you already have.",
+    neighborhoods: [
+      "the Venice Canals",
+      "Abbot Kinney and the streets around it",
+      "Oakwood and Milwood",
+      "the Marina Peninsula",
+      "Venice Beach and the Boardwalk-side streets",
+    ],
+    housing:
+      "Venice has small bungalows and cottages from the early 1900s, a lot of newer architect-designed homes built on narrow lots, and lofts and live-work spaces. Window treatments follow that mix: custom wood shutters in older and remodeled houses, roller shades and blackout shades in newer builds, and blinds in rental units and secondary rooms.",
+    climate:
+      "Venice is close to the ocean, so the air is damp and salty. Hinges and magnets can pit and bind, wood can swell in the marine layer, and bright afternoon light fades and dries fabric and finishes. A shutter that suddenly will not stay closed is often a worn magnet or strike, not a ruined panel.",
+    issues: [
+      "Magnets and hinges worn by salt air",
+      "Wood shutters that swell and rub the frame",
+      "Tilt rods that pulled away from the louvers",
+      "Roller and blackout shades that will not lift or stay put",
+      "Blinds with broken cords, tilters, or bent slats",
+    ],
+    sections: [
+      {
+        heading: "On-site repair for Venice shutters, blinds, and shades",
+        body: "AAA Shutter Repair repairs plantation and other wood shutters, and the same crew repairs blinds and shades. In Venice that can be a louver that came loose in a canal-side living room, a magnet that stopped holding in a bungalow bedroom, or a roller shade in a loft that will not roll up evenly. We repair at the window and tell you plainly if a part cannot be matched.",
+      },
+      {
+        heading: "Narrow lots, big windows, and tight access",
+        body: "Many Venice homes have large glass on the street or the courtyard and limited parking nearby. Tell us about parking and access when you call or text, and a photo of the window helps us plan. We repair on site, so nothing needs to leave the house. If a building has vendor rules, let us know in the message so we can talk it through first.",
+      },
+      {
+        heading: "How to schedule a Venice visit",
+        body: `Call or text ${PHONE_DISPLAY}, or send the free estimate form with Venice as the city and the type of job: shutter, blind, shade, or motorized. We follow up by text to schedule. Our base is ${ADDRESS_DISPLAY}. The repair happens at your window, and we do not have a Venice storefront.`,
+      },
+      {
+        heading: "Venice and the rest of the Westside",
+        body: "Venice is part of the City of Los Angeles, and we also cover Santa Monica and Culver City nearby, along with the rest of Los Angeles and the San Fernando Valley. This page is for Venice searches. The service is the same repair-first work we do everywhere: fix the failed part and keep the treatment you already have.",
+      },
+    ],
+    faq: [
+      {
+        question: "Do you repair shutters and blinds in Venice?",
+        answer:
+          "Yes. We repair plantation and other wood shutters on site in Venice, and we also repair blinds and shades. Text a photo of the broken part and we will tell you what we see.",
+      },
+      {
+        question: "Why will my Venice shutters not stay closed?",
+        answer:
+          "Salt air and damp can wear magnets and hinges, and wood can swell and rub the frame. A magnet and strike repair or a hinge reset is more common than replacing a panel.",
+      },
+    ],
+    blindRepairLink: {
+      before:
+        "When the window has a blind or a shade instead of a shutter, see ",
+      anchor: "blind repair near you",
+      after:
+        ". Cords, tilters, slats, and clutches are repaired on site when the job allows.",
+    },
+  },
+  {
+    id: "culver-city",
+    slug: "/shutter-repair-culver-city",
+    jobPhoto: "white-plantation-shutters-bedroom-open.jpg",
+    name: "Culver City",
+    title: "Shutter Repair in Culver City | Shutters, Blinds & Shades",
+    description:
+      "On-site shutter, blind, and shade repair in Culver City. Louvers, tilt rods, hinges, cords, and clutches. Call 818-392-8584.",
+    h1: "Shutter repair in Culver City",
+    lede:
+      "Culver City has mid-century houses, 1920s bungalows, townhomes, and newer lofts near downtown. We come to the house and repair shutters, blinds, and shades at the window, so you can keep the ones you already have.",
+    neighborhoods: [
+      "Culver Crest and Blair Hills",
+      "Sunkist Park and Carlson Park",
+      "Fox Hills",
+      "Studio Village and the streets near the studios",
+      "downtown Culver City lofts and townhomes",
+    ],
+    housing:
+      "Culver City housing runs from 1920s and 1930s bungalows to 1950s ranch and mid-century houses on the hillsides, plus townhomes and lofts closer to downtown. Older houses often have shutters from a remodel, while newer buildings lean toward roller shades and blinds. Window openings in older homes are not always square, which is another reason a repair is often a better fit than a new order.",
+    climate:
+      "Culver City is inland enough to get strong afternoon sun, and it still gets some marine air. West-facing rooms dry out wood and loosen staples and screws, and bright light fades fabric. Louvers, tilt rods, and hinges are the first things to show wear.",
+    issues: [
+      "Louvers that dropped or will not stay where you set them",
+      "Tilt rods that pulled away so the slats stop moving together",
+      "Hinges on tall panels that sag and need to be reset",
+      "Blinds with broken lift cords or tilters that spin",
+      "Roller shades and clutches in lofts and townhomes that will not hold",
+    ],
+    sections: [
+      {
+        heading: "Shutter, blind, and shade repair in Culver City",
+        body: "AAA Shutter Repair repairs plantation and other wood shutters, and the same crew repairs blinds and shades. In Culver City a typical call is a louver that dropped in a Culver Crest living room, a tilt rod that pulled loose in a bungalow bedroom, or a roller shade in a downtown loft that will not hold its height. We repair at the window and say so up front if a part cannot be matched.",
+      },
+      {
+        heading: "Repair first for houses and condos",
+        body: "In a townhome or condo, replacing every window treatment can mean building rules and a long wait for a new product. Repairing the one failed part is usually simpler and stays inside your unit. If a building requires anything from a vendor before a visit, mention it in your message and we will talk it through first.",
+      },
+      {
+        heading: "How to book a Culver City visit",
+        body: `Call or text ${PHONE_DISPLAY}, or send the free estimate form with Culver City as the city and the job type. A photo of the broken part helps us plan the visit, and we follow up by text to schedule. Our base is ${ADDRESS_DISPLAY}. The repair happens at your window, and we do not have a Culver City storefront.`,
+      },
+      {
+        heading: "Culver City and the surrounding Westside",
+        body: "We also cover Santa Monica and Venice nearby, plus Los Angeles and the San Fernando Valley. This page is for Culver City searches. The work is the same repair-first service we do across the area: fix what failed and keep the shutters, blinds, or shades you already have.",
+      },
+    ],
+    faq: [
+      {
+        question: "Do you repair shutters in Culver City?",
+        answer:
+          "Yes. We repair louvers, tilt rods, hinges, magnets, and panels on site in Culver City, and we also repair blinds and shades.",
+      },
+      {
+        question: "Can you fix a blind or roller shade in a Culver City loft?",
+        answer:
+          "Yes. Broken cords, tilters, slats, and clutches are regular repairs. Text a photo of the broken part and we will tell you what we see.",
+      },
+    ],
+    blindRepairLink: {
+      before:
+        "When the window has a blind or a shade instead of a shutter, see ",
+      anchor: "blind repair near you",
+      after:
+        ". Cords, tilters, slats, and clutches are repaired on site when the job allows.",
+    },
   },
   ...valleyCities,
 ];
