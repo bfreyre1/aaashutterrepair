@@ -12,7 +12,7 @@ import { PHONE_DISPLAY, SHARE_IMAGE, absoluteUrl } from "@/lib/site";
 
 const title = "Blind Repair Near Me | Van Nuys & Sherman Oaks";
 const description =
-  "Blind and shade repair near you in Van Nuys, Sherman Oaks, and the Valley. On-site fixes for wands, rollers, magnets, and clutches. Call 818-392-8584.";
+  "Blind repair near me in Van Nuys, Sherman Oaks, and across LA. On-site shutter and blind repair: wands, tilters, cords, slats, rollers. Call 818-392-8584.";
 
 export const metadata: Metadata = {
   title,
@@ -68,6 +68,16 @@ const faq = [
       "Yes. Text a photo of the broken wand, roller, magnet, or clutch to 818-392-8584. We look at it and text back to schedule. After-hours messages are fine — live help is daily 10am–7pm.",
   },
   {
+    question: "Do you repair Bali blinds?",
+    answer:
+      "Yes. We repair Bali blinds at the window: lift cords, tilt wands and tilters, jammed or crooked lifts, and damaged slats. We are an independent repair business, not a Bali dealer. Text a photo of the headrail and the broken part and we will tell you what we see.",
+  },
+  {
+    question: "Do you do shutter and blind repair on the same visit?",
+    answer:
+      "Yes. If you have wood shutters in one room and blinds in another, tell us when you call or text. We can look at both on one visit when the schedule allows.",
+  },
+  {
     question: "Do you only repair shutters?",
     answer:
       "No. This page is for blind and shade repair — wands, rollers, magnets, pins, cords, and clutches. The same crew also repairs plantation shutters when that is the job.",
@@ -95,16 +105,17 @@ export default function BlindAndShadeRepairPage() {
       />
       <header className="page-hero">
         <p className="eyebrow">Blinds · Shades · On-site when possible</p>
-        <h1>Blind and shade repair</h1>
+        <h1>Blind and shade repair near you</h1>
         <p className="lede">
-          Broken wand, stuck roller, or blinds that won’t tilt? We repair on
-          site across the Valley and LA — usually without replacing the whole
+          Searching for blind repair near me? Broken wand, stuck roller, or
+          blinds that won’t tilt? We do shutter and blind repair on site
+          across the Valley and LA, usually without replacing the whole
           treatment. Call or text {PHONE_DISPLAY}.
         </p>
         <TrustChips items={blindsChips} />
         <CtaButtons placement="blinds-hero" />
         <p className="hours-line">
-          After hours? Text anytime — we schedule daily 10am–7pm.
+          Live help daily 10am to 7pm. After hours, text us and we reply during open hours.
         </p>
       </header>
 
@@ -122,6 +133,14 @@ export default function BlindAndShadeRepairPage() {
           blinds and roller shades on site across the San Fernando Valley and
           Los Angeles when the job allows. The goal is to fix the part and keep
           the treatment you already have.
+        </p>
+        <p>
+          Repairing blinds is often simpler than people expect. A frayed lift
+          cord, a tilter that slips, a bent slat, or a clutch that lets go is
+          usually one part, and blind repair at the window keeps the rest of
+          the treatment in place. Many Los Angeles homes have blinds in one
+          room and wood shutters in the next, so we handle both on the same
+          visit when that helps.
         </p>
         <p>
           The same crew also repairs plantation shutters when that is what
@@ -161,6 +180,57 @@ export default function BlindAndShadeRepairPage() {
           </Link>
           .
         </p>
+      </section>
+
+      <section aria-labelledby="bali-blinds-repair">
+        <h2 id="bali-blinds-repair">Bali blinds repair</h2>
+        <p>
+          Bali blinds are common in Los Angeles homes, from horizontal and
+          faux wood blinds to roller and cellular shades. When one stops
+          working, the problem is usually a small part. We repair Bali blinds
+          at the window.
+        </p>
+        <ul>
+          <li>
+            <strong>Cords.</strong> Lift cords that fray, snap, or will not
+            hold the blind at the height you set.
+          </li>
+          <li>
+            <strong>Tilt.</strong> Wands and tilters that spin freely, or
+            slats that will not rotate together.
+          </li>
+          <li>
+            <strong>Lift.</strong> Blinds that jam, hang crooked, or drop on
+            one side when you raise them.
+          </li>
+          <li>
+            <strong>Slats.</strong> Bent, cracked, or warped slats that can
+            often be matched or replaced without redoing the whole blind.
+          </li>
+        </ul>
+        <p>
+          If you are not sure of the brand, send a photo of the headrail and
+          the broken part. We will tell you what we see before anyone drives
+          out. If a part cannot be matched, we say so and talk through the
+          options.
+        </p>
+        <p className="prose-note" role="note">
+          AAA Shutter Repair is an independent repair business, not a Bali
+          dealer or service center. Bali is a trademark of its respective
+          owner.
+        </p>
+        <div className="cta-row">
+          <TextLink
+            placement="blinds-bali-text"
+            className="btn btn-text"
+            aria-label={`Text a photo of your Bali blind to ${PHONE_DISPLAY}`}
+          >
+            Text a photo
+          </TextLink>
+          <a href="/get-a-quote" className="btn btn-secondary">
+            Get a free estimate
+          </a>
+        </div>
       </section>
 
       <section>

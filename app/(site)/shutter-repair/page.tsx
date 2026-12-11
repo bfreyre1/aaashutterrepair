@@ -54,6 +54,11 @@ const faq = [
       "Yes. Text a photo of the broken louver, tilt rod, hinge, or magnet to 818-392-8584. We look at it and text back to schedule. After-hours messages are fine — live help is daily 10am–7pm.",
   },
   {
+    question: "Can warped wood shutters be repaired?",
+    answer:
+      "Sometimes. Mild bowing in a louver or stile can often be corrected on site. If the wood is badly warped, split, or rotted, we tell you before any work starts and explain the options.",
+  },
+  {
     question: "Are these plantation shutters?",
     answer:
       "Many Los Angeles wood shutters are plantation shutters. If you know that is what you have, the plantation shutter repair page is the closer match. The same crew does both.",
@@ -153,6 +158,55 @@ export default function ShutterRepairPage() {
             a louver hanging or on the floor.
           </li>
         </ul>
+      </section>
+
+      <section aria-labelledby="wood-plantation-repair">
+        <h2 id="wood-plantation-repair">
+          Wood shutter repair and plantation shutter repair near you
+        </h2>
+        <p>
+          If you searched for wood shutter repair or plantation shutters
+          repair near me, this is the work we do every week. We come to the
+          house and repair the shutters where they hang, so you do not have to
+          take panels to a shop.
+        </p>
+        <ul>
+          <li>
+            <strong>Louvers.</strong> A louver that popped out, split, or will
+            not stay where you set it can be reseated, repaired, or matched.
+          </li>
+          <li>
+            <strong>Tilt rods.</strong> When the rod pulls away from the
+            louvers, the slats stop moving together. Re-attaching the rod is
+            usually a repair, not a new panel.
+          </li>
+          <li>
+            <strong>Hinges.</strong> Tall or heavy panels sag when hinge
+            screws loosen or strip. We reset the hinge so the panel closes
+            square again.
+          </li>
+          <li>
+            <strong>Panels.</strong> A panel that rubs the frame, will not
+            close flush, or has a loose joint can often be brought back
+            without redoing the whole set.
+          </li>
+          <li>
+            <strong>Warped wood.</strong> Sun and dry air can bow a stile or a
+            louver. Some warp can be corrected. If the wood is past saving, we
+            say so and explain what a part swap would involve.
+          </li>
+        </ul>
+        <p>
+          Plantation shutters are the style we see most, so there is a full
+          page for them. Read{" "}
+          <Link href="/plantation-shutter-repair">
+            plantation shutter repair in Los Angeles
+          </Link>{" "}
+          for more on what fails and what the visit looks like. If the room
+          also has blinds, see{" "}
+          <Link href="/blind-and-shade-repair">shutter and blind repair</Link>{" "}
+          and we can look at both on one visit.
+        </p>
       </section>
 
       <section className="text-photo">

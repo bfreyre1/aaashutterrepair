@@ -18,13 +18,13 @@ export const EMAIL = "info@aaashutterrepair.com";
 /** GBP hours: daily 10am–7pm. Do not claim 24/7. Text/messages after hours OK. */
 export const HOURS_DISPLAY = "Everyday 10:00 AM – 7:00 PM";
 export const HOURS_HERO =
-  "Live help daily 10am–7pm · Text anytime — we schedule back";
+  "Live help daily 10am to 7pm. After hours, text us and we reply during open hours.";
 export const HOURS_FOOTER = "Hours Everyday 10:00 AM – 7:00 PM";
 export const HOURS_FOOTER_AFTER = "After hours text/message OK.";
 export const HOURS_FAQ = {
-  question: "Are you open 24/7?",
+  question: "Can I reach you after hours?",
   answer:
-    "You can call or text anytime. Live help daily 10am–7pm. After hours we take messages/texts and reply to schedule.",
+    "We are open every day, 10 AM to 7 PM. After hours, call or text (818) 392-8584 and we reply during open hours, or use the quote form.",
 } as const;
 
 /** Official business NAP — Sherman Oaks mailing / office unit only. */
