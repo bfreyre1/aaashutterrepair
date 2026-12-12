@@ -298,6 +298,38 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     width: 1600,
     height: 1200,
   },
+  {
+    filename: "bent-louvers-bedroom-plantation-shutters-1.jpg",
+    src: "/images/gallery/bent-louvers-bedroom-plantation-shutters-1.jpg",
+    alt: "White plantation shutters on a four-panel bedroom window, with several louvers bent and out of line",
+    caption: `${JOB}. Bent louvers on bedroom plantation shutters.`,
+    width: 1600,
+    height: 1200,
+  },
+  {
+    filename: "bent-louvers-bedroom-plantation-shutters-2.jpg",
+    src: "/images/gallery/bent-louvers-bedroom-plantation-shutters-2.jpg",
+    alt: "Close view of four white plantation shutter panels in a bedroom, with bent louvers on the far left and far right panels",
+    caption: `${JOB}. Close view of bent louvers on plantation shutters.`,
+    width: 1600,
+    height: 1200,
+  },
+  {
+    filename: "four-panel-bedroom-plantation-shutters-open.jpg",
+    src: "/images/gallery/four-panel-bedroom-plantation-shutters-open.jpg",
+    alt: "Four-panel set of white plantation shutters with the louvers open on a bedroom window, above a bed",
+    caption: `${JOB}. Four-panel plantation shutters in a bedroom.`,
+    width: 1200,
+    height: 1600,
+  },
+  {
+    filename: "four-panel-plantation-shutters-divider-rail.jpg",
+    src: "/images/gallery/four-panel-plantation-shutters-divider-rail.jpg",
+    alt: "Four-panel set of white plantation shutters with a center divider rail and open louvers on a window with a dark sill",
+    caption: `${JOB}. Four-panel plantation shutters with a divider rail.`,
+    width: 1200,
+    height: 1600,
+  },
 ];
 
 export const HOME_GALLERY_IMAGES = GALLERY_IMAGES;
