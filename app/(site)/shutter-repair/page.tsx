@@ -51,7 +51,7 @@ const faq = [
   {
     question: "Can I text a picture first?",
     answer:
-      "Yes. Text a photo of the broken louver, tilt rod, hinge, or magnet to 818-392-8584. We look at it and text back to schedule. After-hours messages are fine — live help is daily 10am–7pm.",
+      "Yes. Text a photo of the broken louver, tilt rod, hinge, or magnet to 818-392-8584. We look at it and text back to schedule. After-hours messages are fine. Live help is daily 10am to 7pm.",
   },
   {
     question: "Can warped wood shutters be repaired?",
@@ -214,7 +214,7 @@ export default function ShutterRepairPage() {
         <p>
           Snap the louver, the tilt rod, the hinge, or the magnet and text it
           to {PHONE_DISPLAY}. We reply with next steps and a time to come out.
-          After hours is fine — we schedule daily 10am–7pm.
+          After hours is fine. We schedule daily 10am to 7pm.
         </p>
         <div className="cta-row">
           <TextLink

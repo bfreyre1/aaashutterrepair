@@ -46,7 +46,7 @@ const faq = [
   {
     question: "Can I text a picture of the broken plantation shutter?",
     answer:
-      "Yes. Text a photo of the louver, tilt rod, hinge, or magnet to 818-392-8584. We look at it and text back to schedule. After-hours messages are fine — live help is daily 10am–7pm.",
+      "Yes. Text a photo of the louver, tilt rod, hinge, or magnet to 818-392-8584. We look at it and text back to schedule. After-hours messages are fine. Live help is daily 10am to 7pm.",
   },
 ];
 
@@ -145,8 +145,8 @@ export default function PlantationShutterRepairPage() {
         <p>
           Snap the loose tilt rod, the split louver, or the panel that will
           not close and text it to {PHONE_DISPLAY}. We reply with next steps
-          and a time to come out. After hours is fine — we schedule daily
-          10am–7pm.
+          and a time to come out. After hours is fine. We schedule daily
+          10am to 7pm.
         </p>
         <div className="cta-row">
           <TextLink
