@@ -12,9 +12,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { serviceJsonLd } from "@/lib/schema";
 import { PHONE_DISPLAY, SHARE_IMAGE, absoluteUrl } from "@/lib/site";
 
-const title = "Shutter Repair Near Me | Louvers, Tilt Rods & Hinges | AAA";
+const title = "Wood Shutter Repair Service Near Me in Los Angeles";
 const description =
-  "Shutter repair near you in Los Angeles and the San Fernando Valley. On-site wood shutter fixes for staples, louvers, tilt rods, hinges, magnets, and side pins. Free estimate. Call 818-392-8584.";
+  "Wood shutter repair near you in Los Angeles and the San Fernando Valley. Louvers, tilt rods, staples, hinges, magnets, frames. Free estimate. 818-392-8584.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -86,11 +86,13 @@ export default function ShutterRepairPage() {
       />
       <header className="page-hero">
         <p className="eyebrow">On-site wood shutter repair</p>
-        <h1>Shutter repair</h1>
+        <h1>Wood shutter repair in Los&nbsp;Angeles</h1>
         <p className="lede">
           Louver on the floor, or shutters that will not tilt? We repair wood
-          shutters on site across Los Angeles and the San Fernando Valley —
-          usually without replacing the whole set. Call or text {PHONE_DISPLAY}.
+          shutters on site across Los Angeles and the San Fernando Valley,
+          usually without replacing the whole set. From Sherman Oaks we fix
+          broken slats, tilt rods, staples, pins, hinges, magnets, frames, and
+          off-track panels. Call or text {PHONE_DISPLAY} for a free estimate.
         </p>
         <TrustChips items={LANDING_TRUST_CHIPS} />
         <CtaButtons
