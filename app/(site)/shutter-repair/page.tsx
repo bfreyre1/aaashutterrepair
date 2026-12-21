@@ -86,7 +86,7 @@ export default function ShutterRepairPage() {
       />
       <header className="page-hero">
         <p className="eyebrow">On-site wood shutter repair</p>
-        <h1>Wood shutter repair in Los Angeles</h1>
+        <h1>Wood shutter repair in Los&nbsp;Angeles</h1>
         <p className="lede">
           Louver on the floor, or shutters that will not tilt? We repair wood
           shutters on site across Los Angeles and the San Fernando Valley,
