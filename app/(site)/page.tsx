@@ -45,7 +45,7 @@ const homeFaq = [
   {
     question: "Do you repair plantation shutters on site?",
     answer:
-      "Yes. About 90% of plantation wood shutter jobs are finished at the house — staples, louvers, tilt rods, hinges, magnets, and side pins.",
+      "Yes. Most wood shutter repairs are finished on site in one visit. Staples, louvers, tilt rods, hinges, magnets, and side pins.",
   },
   {
     question: "Do you only work on shutters?",
@@ -123,7 +123,7 @@ export default function HomePage() {
       <div className="wrap">
         <section className="trust" aria-label="Why callers book AAA">
           <div>
-            <strong>On-site about 90% of the time</strong>
+            <strong>Most repairs finished on site</strong>
             Shutter repair at the window, including plantation wood. Not a shop
             drop-off.
           </div>
@@ -192,7 +192,7 @@ export default function HomePage() {
             <Link href="/blind-and-shade-repair" className="card">
               <h3>Blind and shade repair</h3>
               <p>
-                Horizontal blinds, roller shades, and hardware — including the
+                Horizontal blinds, roller shades, and hardware, including the
                 magnets and pins other shops will not touch.
               </p>
             </Link>
@@ -221,16 +221,16 @@ export default function HomePage() {
           <ol className="steps">
             <li>
               <strong>Call or send the form.</strong> Phone is fastest if you
-              want to talk now. The form is for a free estimate — we follow up
+              want to talk now. The form is for a free estimate. We follow up
               by text.
             </li>
             <li>
               <strong>We come to the window.</strong> No storefront appointment.
-              About nine out of ten plantation shutter jobs finish on site.
+              Most wood shutter repairs are finished on site in one visit.
             </li>
             <li>
               <strong>Repair first.</strong> If a panel truly cannot be saved,
-              we say so. Custom shutters, shades, and blinds are secondary —
+              we say so. Custom shutters, shades, and blinds are secondary,
               not the opening pitch.
             </li>
           </ol>
@@ -241,7 +241,7 @@ export default function HomePage() {
           <p>
             San Fernando Valley and greater Los Angeles, listed from Sherman
             Oaks outward. Use a city page if you searched with a city name.
-            Use a service page if you know the type of repair — plantation
+            Use a service page if you know the type of repair: plantation
             shutters, blinds and shades, or motorized / Somfy.
           </p>
           {CITY_GROUPS.map((group) => (
@@ -262,7 +262,7 @@ export default function HomePage() {
         <section>
           <h2>What customers keep repeating</h2>
           <p className="prose-note">
-            Themes from public reviews — paraphrased, no star counts, no copied
+            Themes from public reviews, paraphrased, no star counts, no copied
             reviewer names.
           </p>
           <div className="review-themes">
@@ -270,7 +270,7 @@ export default function HomePage() {
               <h3>Fast and on site</h3>
               <p>
                 Callers mention next-day or prompt visits and repairs that
-                finished in a single trip — sometimes in minutes when the part
+                finished in a single trip, sometimes in minutes when the part
                 was on the truck.
               </p>
             </article>
@@ -300,7 +300,7 @@ export default function HomePage() {
           <h2>Need the panel working again?</h2>
           <p>
             Call or text now for the fastest path, or request a free estimate.
-            We text you to schedule — no online booking calendar.
+            We text you to schedule. No online booking calendar.
           </p>
           <CtaButtons placement="home-bottom" />
         </div>

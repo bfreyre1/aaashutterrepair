@@ -199,8 +199,8 @@ export default async function GetAQuotePage(
           </li>
           <li>
             <strong>Repair comes before replacement.</strong> Repair is usually
-            less than full replacement. About 90% of plantation shutter jobs
-            finish at the house. If a part has to be matched or ordered, we say
+            less than full replacement. Most wood shutter repairs are finished
+            on site in one visit. If a part has to be matched or ordered, we say
             so before we leave and come back when it is in.
           </li>
           <li>

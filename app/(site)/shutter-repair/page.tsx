@@ -115,7 +115,7 @@ export default function ShutterRepairPage() {
           page for that job. We come to the house in the San Fernando Valley
           and greater Los Angeles with the hardware that actually fails:
           tilt-rod staples, side pins, magnets, hinges, and replacement
-          louvers. About 90% of wood shutter jobs finish at the window.
+          louvers. Most wood shutter repairs are finished on site in one visit.
         </p>
         <p>
           Plantation shutters are the set we see most often. If you already
@@ -124,7 +124,7 @@ export default function ShutterRepairPage() {
             plantation shutter repair
           </Link>
           . Cafe shutters, tier-on-tier panels, and other wood shutters are
-          the same visit — say what the window looks like when you call or
+          the same visit. Say what the window looks like when you call or
           text.
         </p>
         <p>
@@ -212,7 +212,7 @@ export default function ShutterRepairPage() {
       </section>
 
       <section className="text-photo">
-        <h2>Text a photo — we text back</h2>
+        <h2>Text a photo. We text back</h2>
         <p>
           Snap the louver, the tilt rod, the hinge, or the magnet and text it
           to {PHONE_DISPLAY}. We reply with next steps and a time to come out.
