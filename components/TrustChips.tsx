@@ -1,5 +1,5 @@
 const DEFAULT_CHIPS = [
-  "On-site ~90% of shutter jobs",
+  "Most jobs finished on site",
   "Repair before replace",
   "We text back to schedule",
 ] as const;
