@@ -450,6 +450,22 @@ export const GALLERY_IMAGES: GalleryImage[] = [
     width: 360,
     height: 480,
   },
+  {
+    filename: "three-panel-wood-shutters-misaligned-panel-before.jpg",
+    src: "/images/gallery/three-panel-wood-shutters-misaligned-panel-before.jpg",
+    alt: "Three-panel interior wood shutters before repair, with the right-hand panel popped out of alignment and uneven dropped bottom louvers",
+    caption: `${JOB}. Misaligned panel on three-panel interior wood shutters, before repair.`,
+    width: 1200,
+    height: 1600,
+  },
+  {
+    filename: "three-panel-wood-shutters-aligned-panels-after.jpg",
+    src: "/images/gallery/three-panel-wood-shutters-aligned-panels-after.jpg",
+    alt: "Three-panel interior wood shutters after repair, with all three panels sitting flush and evenly aligned",
+    caption: `${JOB}. Three-panel interior wood shutters after panel realignment.`,
+    width: 1200,
+    height: 1600,
+  },
 ];
 
 export const HOME_GALLERY_IMAGES = GALLERY_IMAGES;
