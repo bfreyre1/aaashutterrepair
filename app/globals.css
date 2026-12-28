@@ -948,6 +948,52 @@ li {
   font-size: 0.9rem;
 }
 
+.featured-review-section h2 {
+  margin-top: 1.5rem;
+}
+
+.featured-review {
+  margin: 0 0 1.25rem;
+  background: white;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--copper);
+  border-radius: 0.45rem;
+  padding: 1.15rem 1.2rem 1.05rem;
+}
+
+.featured-review--compact {
+  margin: 1rem 0 1.15rem;
+}
+
+.featured-review__rating {
+  margin: 0 0 0.55rem;
+  color: var(--copper-dark);
+  letter-spacing: 0.12em;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.featured-review blockquote {
+  margin: 0;
+}
+
+.featured-review blockquote p {
+  margin: 0;
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+.featured-review figcaption {
+  margin: 0.85rem 0 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.featured-review__name {
+  font-weight: 700;
+  color: var(--navy-dark);
+}
+
 .review-themes {
   display: grid;
   gap: 0.85rem;

@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CtaButtons } from "@/components/CtaButtons";
+import { FeaturedReview } from "@/components/FeaturedReview";
 import { SHARE_IMAGE, absoluteUrl } from "@/lib/site";
 
-const title = "AAA Shutter Repair Review Themes";
+const title = "AAA Shutter Repair Reviews";
 const description =
-  "What public reviews of AAA Shutter Repair keep repeating: on-site speed, repairs instead of replacement, and a technician named Alex. No star counts on this page.";
+  "A verified 5-star Yelp review of AAA Shutter Repair, plus the themes public reviews keep repeating: on-site speed, repairs instead of replacement, and a technician named Alex.";
 
 export const metadata: Metadata = {
   title,
@@ -25,19 +26,37 @@ export default function ReviewsPage() {
     <article className="page">
       <Breadcrumbs items={[{ name: "Reviews", path: "/reviews" }]} />
       <header className="page-hero">
-        <p className="eyebrow">Themes from public reviews</p>
+        <p className="eyebrow">Public reviews</p>
         <h1>What callers say about the work</h1>
         <p className="lede">
-          This page paraphrases themes from public reviews. It does not invent
-          star counts, aggregate ratings, or reviewer names.
+          A verified Yelp review from a Los Angeles customer, plus the themes
+          other public reviews keep repeating. We do not invent aggregate
+          ratings.
         </p>
         <CtaButtons placement="reviews-hero" />
       </header>
 
+      <section
+        className="featured-review-section"
+        aria-labelledby="featured-review-heading"
+      >
+        <h2 id="featured-review-heading">Featured customer review</h2>
+        <FeaturedReview />
+      </section>
+
       <p className="prose-note">
-        We are not embedding review widgets or star ratings on this page. If
-        you want the original comments, look up the business on the review
-        sites you already trust.
+        The quote above is a verified Yelp review posted Dec 27, 2026. The
+        notes below paraphrase other public review themes. We are not embedding
+        review widgets. If you want the original comments, look up the business
+        on{" "}
+        <a
+          href="https://www.yelp.com/biz/aaa-shutter-repair-sherman-oaks"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          Yelp
+        </a>{" "}
+        and the other review sites you already trust.
       </p>
 
       <section className="review-themes">

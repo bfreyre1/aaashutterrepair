@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaButtons } from "@/components/CtaButtons";
 import { FaqList } from "@/components/FaqList";
+import { FeaturedReview } from "@/components/FeaturedReview";
 import { HoursLine } from "@/components/HoursLine";
 import { JsonLd } from "@/components/JsonLd";
 import { TrustChips } from "@/components/TrustChips";
@@ -262,9 +263,10 @@ export default function HomePage() {
         <section>
           <h2>What customers keep repeating</h2>
           <p className="prose-note">
-            Themes from public reviews, paraphrased, no star counts, no copied
-            reviewer names.
+            A verified Yelp review, plus paraphrased themes from other public
+            reviews.
           </p>
+          <FeaturedReview compact />
           <div className="review-themes">
             <article>
               <h3>Fast and on site</h3>
