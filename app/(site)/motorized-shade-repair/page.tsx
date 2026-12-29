@@ -20,7 +20,7 @@ import {
 
 const title = "Motorized Shade and Somfy Repair in Los Angeles";
 const description =
-  "Somfy and motorized shade repair in Los Angeles and the San Fernando Valley. We fix motors that will not respond, lost remotes or programming, shades stuck partway, noisy motors, and power issues. On-site diagnosis, then a free estimate. Call 818-392-8584.";
+  "Somfy and motorized shade repair in Los Angeles and the San Fernando Valley. Dead motors, lost remotes, stuck shades. Free estimate: 818-392-8584.";
 
 const quoteHref = "/get-a-quote?job=motorized";
 
@@ -69,6 +69,9 @@ export const metadata: Metadata = {
     title: `${title} | ${SITE_NAME}`,
     description,
     url: absoluteUrl("/motorized-shade-repair"),
+  },
+  twitter: {
+    description,
   },
 };
 
