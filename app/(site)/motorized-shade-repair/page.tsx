@@ -70,9 +70,6 @@ export const metadata: Metadata = {
     description,
     url: absoluteUrl("/motorized-shade-repair"),
   },
-  twitter: {
-    description,
-  },
 };
 
 export default function MotorizedShadeRepairPage() {

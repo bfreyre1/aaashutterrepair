@@ -145,7 +145,7 @@ export default function BlindAndShadeRepairPage() {
         <p>
           The same crew also repairs wood shutters when that is what failed.
           If the window is wood shutters, start on{" "}
-          <Link href="/shutter-repair">shutter repair</Link>.
+          <Link href="/plantation-shutter-repair">wood shutter repair</Link>.
         </p>
       </section>
 
@@ -175,9 +175,8 @@ export default function BlindAndShadeRepairPage() {
         <p>
           Common calls include fixing a roman blind mechanism, repairing a mini
           blind cord, headrail repair, replacing broken blind slats, and
-          accordion blind repair. Bali shade repair is the same visit when a
-          Bali shade will not lift. Somfy motor repair and Hunter Douglas shade
-          repair are brands we repair. Motor jobs are on{" "}
+          accordion blind repair. We also repair Somfy motors and Hunter
+          Douglas shades. Motor jobs are on{" "}
           <Link href="/motorized-shade-repair">
             motorized / Somfy shade repair
           </Link>
