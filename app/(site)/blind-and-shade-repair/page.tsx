@@ -173,12 +173,11 @@ export default function BlindAndShadeRepairPage() {
           </li>
         </ul>
         <p>
-          A roman blind that will not stack is often the mechanism, and a mini
-          blind that will not raise is often the cord. Headrail repair and
-          replacing broken blind slats are common too, as is accordion blind
-          repair when the track or the cord lets go. Bali shade repair is the
-          same visit when a Bali shade will not lift. Somfy motor repair and
-          Hunter Douglas shade repair are brands we repair. Motor jobs are on{" "}
+          Common calls include fixing a roman blind mechanism, repairing a mini
+          blind cord, headrail repair, replacing broken blind slats, and
+          accordion blind repair. Bali shade repair is the same visit when a
+          Bali shade will not lift. Somfy motor repair and Hunter Douglas shade
+          repair are brands we repair. Motor jobs are on{" "}
           <Link href="/motorized-shade-repair">
             motorized / Somfy shade repair
           </Link>
