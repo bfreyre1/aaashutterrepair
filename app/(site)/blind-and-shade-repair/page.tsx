@@ -10,7 +10,7 @@ import { TextLink } from "@/components/TextLink";
 import { serviceJsonLd } from "@/lib/schema";
 import { PHONE_DISPLAY, SHARE_IMAGE, absoluteUrl } from "@/lib/site";
 
-const title = "Blind Repair Near Me | Van Nuys & Sherman Oaks";
+const title = "Blind and Shade Repair in Los Angeles";
 const description =
   "Blind repair near me in Van Nuys, Sherman Oaks, and across LA. On-site shutter and blind repair: wands, tilters, cords, slats, rollers. Call 818-392-8584.";
 
@@ -27,9 +27,9 @@ export const metadata: Metadata = {
 };
 
 const blindsChips = [
-  "Fix the part — not the whole window",
+  "Fix the part, not the whole window",
   "Wands · rollers · magnets · clutches",
-  "Text a photo — we text back",
+  "Text a photo and we text back",
 ] as const;
 
 const faq = [
@@ -80,7 +80,7 @@ const faq = [
   {
     question: "Do you only repair shutters?",
     answer:
-      "No. This page is for blind and shade repair — wands, rollers, magnets, pins, cords, and clutches. The same crew also repairs plantation shutters when that is the job.",
+      "No. This page is for blind and shade repair: wands, rollers, magnets, pins, cords, and clutches. The same crew also repairs wood shutters when that is the job.",
   },
 ];
 
@@ -129,7 +129,7 @@ export default function BlindAndShadeRepairPage() {
         <h2>Blind and shade repair at the window</h2>
         <p>
           Broken wands, stuck rollers, magnets that let go, and clutches that
-          will not lift — that is the work on this page. We repair horizontal
+          will not lift. That is the work on this page. We repair horizontal
           blinds and roller shades on site across the San Fernando Valley and
           Los Angeles when the job allows. The goal is to fix the part and keep
           the treatment you already have.
@@ -143,10 +143,9 @@ export default function BlindAndShadeRepairPage() {
           visit when that helps.
         </p>
         <p>
-          The same crew also repairs plantation shutters when that is what
-          failed. If the window is wood shutters, start on{" "}
-          <Link href="/plantation-shutter-repair">plantation shutter repair</Link>
-          .
+          The same crew also repairs wood shutters when that is what failed.
+          If the window is wood shutters, start on{" "}
+          <Link href="/plantation-shutter-repair">wood shutter repair</Link>.
         </p>
       </section>
 
@@ -155,7 +154,7 @@ export default function BlindAndShadeRepairPage() {
         <ul>
           <li>
             <strong>Wands and tilters.</strong> A wand that spins or slats that
-            will not tilt together is usually a tilter or wand repair — not a
+            will not tilt together is usually a tilter or wand repair, not a
             new blind.
           </li>
           <li>
@@ -174,7 +173,10 @@ export default function BlindAndShadeRepairPage() {
           </li>
         </ul>
         <p>
-          If the treatment is motorized, go to{" "}
+          Common calls include fixing a roman blind mechanism, repairing a mini
+          blind cord, headrail repair, replacing broken blind slats, and
+          accordion blind repair. We also repair Somfy motors and Hunter
+          Douglas shades. Motor jobs are on{" "}
           <Link href="/motorized-shade-repair">
             motorized / Somfy shade repair
           </Link>
@@ -188,7 +190,8 @@ export default function BlindAndShadeRepairPage() {
           Bali blinds are common in Los Angeles homes, from horizontal and
           faux wood blinds to roller and cellular shades. When one stops
           working, the problem is usually a small part. We repair Bali blinds
-          at the window.
+          at the window. Bali shade repair is the same visit when a Bali shade
+          will not lift or retract.
         </p>
         <ul>
           <li>
@@ -275,14 +278,14 @@ export default function BlindAndShadeRepairPage() {
           shades. Pasadena sunrooms mix both. We serve Van Nuys, Sherman Oaks,
           Los Angeles, Pasadena, Santa Monica, and Santa Clarita. City pages
           are there if you searched with a city name. This page is for the
-          type of repair — blinds and shades.
+          type of repair: blinds and shades.
         </p>
       </section>
 
       <section aria-label="Recent blind and shade repairs">
         <h2>Recent repairs, paraphrased</h2>
         <p className="prose-note">
-          Themes from public reviews — no star counts, no reviewer names.
+          Themes from public reviews, with no star counts and no reviewer names.
         </p>
         <div className="review-themes">
           <article>
@@ -304,14 +307,15 @@ export default function BlindAndShadeRepairPage() {
             <h3>Blackout shade cord</h3>
             <p>
               A blackout shade with a failed cord was restored so the room
-              could go dark again — clutch and lift hardware, not a new shade.
+              could go dark again. The work was clutch and lift hardware, not a
+              new shade.
             </p>
           </article>
         </div>
       </section>
 
       <section className="text-photo">
-        <h2>Text a photo — we text back</h2>
+        <h2>Text a photo and we text back</h2>
         <p>
           Snap the wand, the roller, the magnet, or the clutch and text it to{" "}
           {PHONE_DISPLAY}. We reply with next steps and a time to come out.
