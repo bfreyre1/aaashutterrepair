@@ -2,9 +2,10 @@ import { ATTR_MAX_AGE_SECONDS } from "@/lib/attribution";
 
 /**
  * Inline boot script. Runs before hydration so a tel:/sms: tap on the first
- * paint still logs, and so the cookie exists before the quote form reads it.
- * Client navigations re-run capture via history hooks. The listener is one
- * document-level capture handler.
+ * paint still logs, and so the form can read click IDs from this visit.
+ * Persistent aaa_attr cookie and localStorage are written only after Accept
+ * (and never when Global Privacy Control is on). Decline keeps click IDs in
+ * sessionStorage for the current visit only.
  */
 export const ATTRIBUTION_BOOT_SCRIPT = `(function () {
   if (window.__aaaAttr) return;
@@ -35,6 +36,16 @@ export const ATTRIBUTION_BOOT_SCRIPT = `(function () {
     var seen = Date.parse(record.first_seen_ts || "");
     if (!isNaN(seen)) return Date.now() - seen < MAX_AGE_MS;
     return false;
+  }
+  function gpcOn() {
+    try { return navigator.globalPrivacyControl === true; } catch (e) { return false; }
+  }
+  function consentGranted() {
+    if (gpcOn()) return false;
+    try { return localStorage.getItem("aaa_consent") === "granted"; } catch (e) { return false; }
+  }
+  function readSession() {
+    try { return parse(sessionStorage.getItem(KEY)); } catch (e) { return null; }
   }
   function readLocal() {
     try {
@@ -89,7 +100,15 @@ export const ATTRIBUTION_BOOT_SCRIPT = `(function () {
     }
     return out;
   }
-  function write(record) {
+  function clearPersistent() {
+    var secure = location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = KEY + "=; Max-Age=0; Path=/; SameSite=Lax" + secure;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  }
+  function writeSession(record) {
+    try { sessionStorage.setItem(KEY, JSON.stringify(record)); } catch (e) {}
+  }
+  function writePersistent(record) {
     var json = JSON.stringify(record);
     var secure = location.protocol === "https:" ? "; Secure" : "";
     document.cookie = KEY + "=" + encodeURIComponent(json) + "; Max-Age=" + ${ATTR_MAX_AGE_SECONDS} + "; Path=/; SameSite=Lax" + secure;
@@ -102,13 +121,28 @@ export const ATTRIBUTION_BOOT_SCRIPT = `(function () {
       localStorage.setItem(KEY, JSON.stringify(local));
     } catch (e) {}
   }
+  function write(record) {
+    writeSession(record);
+    if (consentGranted()) {
+      writePersistent(record);
+    } else {
+      clearPersistent();
+    }
+  }
+  function storedBase() {
+    if (consentGranted()) {
+      return merge(merge(readLocal(), readCookie()), readSession());
+    }
+    return readSession() || empty();
+  }
   function capture() {
-    var next = merge(merge(readLocal(), readCookie()), fromUrl());
+    var next = merge(storedBase(), fromUrl());
     if (!next.landing_page) next.landing_page = pathOnly(location.pathname || "/");
     if (!next.first_seen_ts) next.first_seen_ts = new Date().toISOString();
     write(next);
     return next;
   }
+  window.__aaaAttrCapture = capture;
   function send(data) {
     var body = JSON.stringify(data);
     try {
@@ -181,6 +215,9 @@ export const ATTRIBUTION_BOOT_SCRIPT = `(function () {
   hook("pushState");
   hook("replaceState");
   window.addEventListener("popstate", function () {
+    try { capture(); } catch (e) {}
+  });
+  window.addEventListener("aaa-consent-change", function () {
     try { capture(); } catch (e) {}
   });
   try { capture(); } catch (e) {}

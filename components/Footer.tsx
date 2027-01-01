@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "@/components/CookieSettingsButton";
 import { PhoneLink } from "@/components/PhoneLink";
 import {
   ADDRESS,
@@ -87,6 +88,9 @@ export function Footer() {
             </li>
             <li>
               <Link href="/privacy">Privacy</Link>
+            </li>
+            <li>
+              <CookieSettingsButton />
             </li>
           </ul>
         </div>
