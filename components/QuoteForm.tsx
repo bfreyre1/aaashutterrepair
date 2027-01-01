@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { PhoneLink } from "@/components/PhoneLink";
 import { TextLink } from "@/components/TextLink";
 import { ATTRIBUTION_FIELDS, readStoredAttribution } from "@/lib/attribution";
+import { CONSENT_CHANGE_EVENT } from "@/lib/consent";
 import { trackGenerateLead } from "@/lib/analytics";
 import {
   emptyQuoteForm,
@@ -36,17 +37,25 @@ export function QuoteForm({ initialJobType = "" }: QuoteFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    const form = formRef.current;
-    if (!form) {
-      return;
-    }
-    const stored = readStoredAttribution();
-    for (const name of ATTRIBUTION_FIELDS) {
-      const field = form.elements.namedItem(name);
-      if (field instanceof HTMLInputElement) {
-        field.value = stored[name];
+    function fillHiddenFields() {
+      const form = formRef.current;
+      if (!form) {
+        return;
+      }
+      const stored = readStoredAttribution();
+      for (const name of ATTRIBUTION_FIELDS) {
+        const field = form.elements.namedItem(name);
+        if (field instanceof HTMLInputElement) {
+          field.value = stored[name];
+        }
       }
     }
+
+    fillHiddenFields();
+    window.addEventListener(CONSENT_CHANGE_EVENT, fillHiddenFields);
+    return () => {
+      window.removeEventListener(CONSENT_CHANGE_EVENT, fillHiddenFields);
+    };
   }, []);
 
   function update<K extends keyof QuoteFormValues>(

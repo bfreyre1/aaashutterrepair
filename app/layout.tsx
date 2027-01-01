@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Montserrat, Raleway } from "next/font/google";
 import { Analytics } from "@/components/Analytics";
+import { CookieBanner } from "@/components/CookieBanner";
 import { ATTRIBUTION_BOOT_SCRIPT } from "@/lib/attribution-script";
+import { CONSENT_BOOT_SCRIPT } from "@/lib/consent-script";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
@@ -61,6 +63,12 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${heading.variable}`}>
+      <head>
+        <script
+          id="aaa-consent-default"
+          dangerouslySetInnerHTML={{ __html: CONSENT_BOOT_SCRIPT }}
+        />
+      </head>
       <body>
         <Analytics />
         <script
@@ -78,6 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </main>
           <Footer />
           <StickyCallBar />
+          <CookieBanner />
         </div>
       </body>
     </html>

@@ -329,12 +329,43 @@ export function isStoredAttributionFresh(
   return false;
 }
 
-/** Read the cookie and localStorage copy. Safe to call in the browser only. */
+function readSessionAttribution(): Attribution | null {
+  try {
+    const raw = window.sessionStorage.getItem(ATTR_COOKIE);
+    if (!raw) {
+      return null;
+    }
+    return attributionFromUnknown(JSON.parse(raw));
+  } catch {
+    return null;
+  }
+}
+
+function analyticsCookiesAllowed(): boolean {
+  try {
+    if (navigator.globalPrivacyControl === true) {
+      return false;
+    }
+    return window.localStorage.getItem("aaa_consent") === "granted";
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Read click IDs for the quote form. After Accept, merge the 90-day cookie
+ * and localStorage. Otherwise use sessionStorage for this visit only.
+ * Safe to call in the browser only.
+ */
 export function readStoredAttribution(): Attribution {
   if (typeof window === "undefined") {
     return emptyAttribution();
   }
   let merged = emptyAttribution();
+  merged = mergeAttribution(merged, readSessionAttribution());
+  if (!analyticsCookiesAllowed()) {
+    return merged;
+  }
   try {
     const raw = window.localStorage.getItem(ATTR_COOKIE);
     if (raw) {

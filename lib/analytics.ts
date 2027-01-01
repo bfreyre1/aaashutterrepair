@@ -68,6 +68,29 @@ export function ensureGtagStub(): void {
   };
 }
 
+function ensureConsentDefault(): void {
+  if (typeof window === "undefined" || typeof window.gtag !== "function") {
+    return;
+  }
+  const alreadySet = window.dataLayer?.some((entry) => {
+    if (!entry || typeof entry !== "object") {
+      return false;
+    }
+    const row = entry as ArrayLike<unknown>;
+    return row[0] === "consent" && row[1] === "default";
+  });
+  if (alreadySet) {
+    return;
+  }
+  window.gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "denied",
+    wait_for_update: 500,
+  });
+}
+
 /** Queue Ads + GA4 config once. IDs stay in lib/site.ts. */
 export function configureGtag(): void {
   ensureGtagStub();
@@ -75,6 +98,7 @@ export function configureGtag(): void {
     return;
   }
 
+  ensureConsentDefault();
   gtagConfigured = true;
   window.gtag!("js", new Date());
   window.gtag!("config", AW_ID);
